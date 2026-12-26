@@ -1,78 +1,45 @@
 package com.atharva.frontline.util;
 
-import com.atharva.frontline.dto.response.LoginResponseTokens;
-import com.atharva.frontline.entity.Users;
-import com.atharva.frontline.enums.RoleType;
+import com.atharva.frontline.security.AccountType;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Date;
-import java.util.UUID;
 
 @Component
 public class JwtUtil {
+    private static final String ISSUER = "Frontline";
     private final long accessExpiration;
     private final SecretKey key;
+    private final JwtParser parser;
 
-    public JwtUtil(@Value("${jwt.accessExpiration}")long accessExpiration ,@Value("${jwt.secret}") String secret){
-        key= Keys.hmacShaKeyFor(secret.getBytes());
-        this.accessExpiration=accessExpiration;
+    public JwtUtil(@Value("${jwt.accessExpiration}") long accessExpiration, @Value("${jwt.secret}") String secret) {
+        this.accessExpiration = accessExpiration;
+        key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        parser = Jwts.parserBuilder().requireIssuer(ISSUER).setSigningKey(key).build();
     }
 
-    public Claims extractClaims(String token){
-        return Jwts.parserBuilder()
-                .setSigningKey(key)
-                .build()
-                .parseClaimsJws(token)
-                .getBody();
-    }
-    public String extractUsername(String token){
-        return extractClaims(token).getSubject();
-    }
-    public String extractRoleType(String token){
-        return extractClaims(token).get("role-type",String.class);
+    public Claims extractClaims(String token) {
+        return parser.parseClaimsJws(token).getBody();
     }
 
-    public boolean validateToken(UserDetails userDetails, String username, String token){
-        return username.equals(userDetails.getUsername()) && !isExpired(token);
-    }
-
-    public boolean isExpired(String token){
-        return extractClaims(token).getExpiration().before(new Date());
-    }
-
-
-    public LoginResponseTokens generateTokens(UserDetails user,String roleType,RoleType role) {
-        String accessToken=generateJwtToken(user.getUsername(),roleType,role);
-        String refreshToken=generateRefreshToken();
-
-        return LoginResponseTokens.builder()
-                .accessToken(accessToken)
-                .refreshToken(refreshToken)
-                .build();
-    }
-
-    public String generateJwtToken(String username, String roleType, RoleType role){
+    public String generateJwtToken(String username, AccountType type) {
+        Instant now = Instant.now();
         return Jwts.builder()
                 .setSubject(username)
-                .setIssuer("TaskManagementApp")
-                .setIssuedAt(new Date())
-                .claim("roles",role)
-                .claim("role-type",roleType)
-                .setExpiration(new Date(System.currentTimeMillis()+accessExpiration))
+                .setIssuer(ISSUER)
+                .setIssuedAt(Date.from(now))
+                .claim("role-type", type.name())
+                .setExpiration(Date.from(now.plusMillis(accessExpiration)))
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }
-    private String generateRefreshToken(){
-        return UUID.randomUUID().toString();
-    }
-
-
-
 }

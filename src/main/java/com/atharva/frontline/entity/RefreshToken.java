@@ -1,5 +1,6 @@
 package com.atharva.frontline.entity;
 
+import com.atharva.frontline.security.AccountType;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,6 +22,9 @@ public class RefreshToken  extends Audit{
 
     @Column(name = "username")
     private String username;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "account_type", nullable = false)
+    private AccountType accountType;
 
     @Column(name = "expire_at")
     private Instant expireAt;

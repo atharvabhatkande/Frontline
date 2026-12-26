@@ -1,12 +1,5 @@
 package com.atharva.frontline.dto.response;
 
-import lombok.*;
+import com.atharva.frontline.enums.RoleType;
 
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
-@Builder
-public class AccessTokenResponse {
-    private String accessToken;
-}
+public record AccessTokenResponse(String accessToken, String refreshToken, RoleType role) {}

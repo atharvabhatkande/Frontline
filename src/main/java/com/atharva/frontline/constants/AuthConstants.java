@@ -17,13 +17,9 @@ public final class AuthConstants {
 
 
 
-    public static final String EMAIL_TEXT= """
-            Your Invitation Link: %s
-            
-            Your Invitation Code: %s
-            """;
-    public static final String INVITATION_LINK="https://coming-revivable-scandal.ngrok-free.dev/frontline/v1/auth/register";
     public static final String EMAIL_SENT="Invitation Sent Successfully";
+
+
 
 
 

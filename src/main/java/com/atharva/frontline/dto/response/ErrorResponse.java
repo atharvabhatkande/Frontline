@@ -1,23 +1,9 @@
 package com.atharva.frontline.dto.response;
 
-import lombok.*;
-
 import java.time.Instant;
-import java.time.LocalDateTime;
 
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
-@Builder
-public class ErrorResponse {
-
-    private String message;
-    private Instant time;
-    private Integer statusCode;
-
+public record ErrorResponse(String message, Instant time, Integer statusCode, String field) {
     public ErrorResponse(String message, Integer statusCode) {
-        this.message = message;
-        this.statusCode = statusCode;
+        this(message, Instant.now(), statusCode, null);
     }
 }
