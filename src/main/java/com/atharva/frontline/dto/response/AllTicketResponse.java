@@ -1,7 +1,10 @@
 package com.atharva.frontline.dto.response;
 
 import com.atharva.frontline.enums.TicketStatus;
+import com.atharva.frontline.enums.Priority;
+import com.atharva.frontline.enums.TicketCategory;
 import lombok.*;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -14,4 +17,8 @@ public class AllTicketResponse {
     private String subject;
     private String description;
     private TicketStatus ticketStatus;
+    private Priority priority;
+    private TicketCategory category;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

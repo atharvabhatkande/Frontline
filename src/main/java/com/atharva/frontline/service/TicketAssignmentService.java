@@ -1,6 +1,5 @@
 package com.atharva.frontline.service;
 
-import com.atharva.frontline.dto.request.EmailRequest;
 import com.atharva.frontline.dto.request.TicketAssignRequest;
 import com.atharva.frontline.dto.response.AgentAssignedTaskResponse;
 import com.atharva.frontline.dto.response.PageResponse;
@@ -9,96 +8,97 @@ import com.atharva.frontline.entity.Ticket;
 import com.atharva.frontline.entity.TicketAssignment;
 import com.atharva.frontline.entity.Users;
 import com.atharva.frontline.enums.TicketAssignmentStatus;
-import com.atharva.frontline.exception.AlreadyExistException;
+import com.atharva.frontline.enums.TicketStatus;
+import com.atharva.frontline.events.TicketChangedEvent.Type;
+import com.atharva.frontline.exception.ForbiddenException;
 import com.atharva.frontline.exception.NotFoundException;
+import com.atharva.frontline.exception.TicketConflictException;
 import com.atharva.frontline.mapper.UserMapper;
 import com.atharva.frontline.repository.CustomUsersRepository;
 import com.atharva.frontline.repository.TicketAssignmentRepository;
-import com.atharva.frontline.repository.TicketRepository;
-import jakarta.transaction.Transactional;
-import jakarta.validation.Valid;
+import com.atharva.frontline.security.TicketAccess;
+import com.atharva.frontline.util.Paging;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
+import java.time.LocalDateTime;
 import java.util.Objects;
-import java.util.stream.Collectors;
+import java.util.Set;
 
-import static com.atharva.frontline.constants.ExceptionConstants.NOT_FOUND;
 import static com.atharva.frontline.constants.TicketConstants.*;
 import static com.atharva.frontline.enums.RoleType.AGENT;
 
 @Service
 @RequiredArgsConstructor
 public class TicketAssignmentService {
-    private final TicketAssignmentRepository ticketAssignmentRepository;
-    private final CustomUsersRepository customUsersRepository;
-    private final TicketRepository ticketRepository;
-    private final EmailService emailService;
-
-    private final UserMapper userMapper;
+    private final TicketAssignmentRepository assignments;
+    private final CustomUsersRepository users;
+    private final TicketService tickets;
+    private final NotificationService notifications;
+    private final UserMapper mapper;
+    private final TicketAccess access;
 
     @Transactional
-    public SingleResponse assignTicketToAgent(@Valid TicketAssignRequest ticketAssignRequest, Users assignedBy) {
-        TicketAssignment ticketAssignment=ticketAssignmentRepository.findByTicket_TicketNoAndAgent_Id(ticketAssignRequest.getTicketNo(),ticketAssignRequest.getAgentId())
-                .orElse(null);
+    public SingleResponse assignTicketToAgent(TicketAssignRequest request, Users actor) {
+        return changeAssignment(request, actor, false);
+    }
 
-        if(!Objects.isNull(ticketAssignment)){
-            throw new AlreadyExistException(TICKET_ALREADY_ASSIGNED);
+    @Transactional
+    public SingleResponse reAssignTicket(TicketAssignRequest request, Users actor) {
+        return changeAssignment(request, actor, true);
+    }
+
+    private SingleResponse changeAssignment(TicketAssignRequest request, Users actor, boolean reassignment) {
+        access.requireManager(actor);
+        Ticket ticket = tickets.lockTicket(request.getTicketNo());
+        if (ticket.getTicketStatus().isFinished()) {
+            throw new TicketConflictException("Reopen the ticket before changing its assignment");
+        }
+        TicketAssignment current = tickets.currentAssignment(ticket);
+        Long previous = current == null || current.getAgent() == null ? null : current.getAgent().getId();
+        if (Objects.equals(previous, request.getAgentId())) {
+            return response(reassignment);
+        }
+        if (reassignment && current == null) {
+            throw new TicketConflictException(TICKET_NOT_ASSIGNED);
+        }
+        if (!reassignment && current != null) {
+            throw new TicketConflictException(TICKET_ALREADY_ASSIGNED);
+        }
+        if (request.getExpectedAgentId() != null && !Objects.equals(previous, request.getExpectedAgentId())) {
+            throw new TicketConflictException("Current assignee has changed");
         }
 
-        Users agent=customUsersRepository.findById(ticketAssignRequest.getAgentId())
-                .orElseThrow(()->new NotFoundException(AGENT+NOT_FOUND));
+        Users agent = users.findById(request.getAgentId()).orElseThrow(() -> new NotFoundException("Agent not found"));
+        if (!agent.isEnabled() || agent.getRole() != AGENT) {
+            throw new ForbiddenException("Assignee must be an active agent");
+        }
 
-        Ticket ticket=ticketRepository.findByTicketNo(ticketAssignRequest.getTicketNo())
-                .orElseThrow(()->new NotFoundException(TICKET+NOT_FOUND));
-
-        TicketAssignment newTicketAssignment=TicketAssignment.builder()
-                .agent(agent)
-                .ticket(ticket)
-                .ticketAssignmentStatus(TicketAssignmentStatus.ACTIVE)
-                .assignedBy(assignedBy)
-                .isCurrentAgent(true)
-                .build();
-        EmailRequest emailRequest=EmailRequest.builder()
-                .message(AGENT_ASSIGNED_MAIL)
-                .email(ticket.getCustomer().getUsername())
-                .build();
-        String message=emailService.sendEmail(emailRequest);
-        ticketAssignmentRepository.save(newTicketAssignment);
-
-
-        return SingleResponse.builder()
-                .message(TICKET_ASSIGNED+message)
-                .build();
+        if (current != null) {
+            current.setCurrentAgent(false);
+            current.setTicketAssignmentStatus(TicketAssignmentStatus.ESCALATED);
+            assignments.flush();
+        }
+        assignments.save(TicketAssignment.builder().agent(agent).ticket(ticket).assignedBy(actor)
+                .ticketAssignmentStatus(TicketAssignmentStatus.ACTIVE).isCurrentAgent(true).build());
+        if (ticket.getTicketStatus() == TicketStatus.OPEN || ticket.getTicketStatus() == TicketStatus.RE_OPENED) {
+            tickets.recordStatus(ticket, TicketStatus.ASSIGNED, actor, null);
+        }
+        ticket.setUpdatedAt(LocalDateTime.now());
+        notifications.ticketChanged(reassignment ? Type.REASSIGNED : Type.ASSIGNED, ticket, agent.getId(), previous);
+        return response(reassignment);
     }
 
-    public PageResponse<AgentAssignedTaskResponse> getAssignedTasks(Users agent, int page, int size, String name, String sortDirection) {
-
-        Sort sort =  sortDirection.equalsIgnoreCase("asc")
-                ?Sort.by(name).ascending()
-                : Sort.by(name).descending();
-        Pageable pageable= PageRequest.of(page,size,sort);
-
-        Page<TicketAssignment> ticketAssignmentPage=ticketAssignmentRepository.findByAgent(agent,pageable);
-
-        List<AgentAssignedTaskResponse>assignedTaskResponses= ticketAssignmentPage.stream().map(userMapper::assignedTaskResponse).toList();
-
-        return new PageResponse<>(assignedTaskResponses,page,size,ticketAssignmentPage.getTotalElements(),ticketAssignmentPage.getTotalPages(),ticketAssignmentPage.isLast());
+    private SingleResponse response(boolean reassignment) {
+        return SingleResponse.builder().message(reassignment ? "Ticket reassigned" : "Ticket assigned").build();
     }
-    @Transactional
-    public SingleResponse reAssignTicket(@Valid TicketAssignRequest ticketAssignRequest, Users assignedBy) {
 
-        TicketAssignment ticketAssignment=ticketAssignmentRepository.findByTicket_TicketNoAndIsCurrentAgent(ticketAssignRequest.getTicketNo(),true)
-                .orElseThrow(()->new NotFoundException(TICKET_NOT_ASSIGNED));
-
-        ticketAssignment.setCurrentAgent(false);
-        ticketAssignmentRepository.save(ticketAssignment);
-       return  assignTicketToAgent(ticketAssignRequest,assignedBy);
-
+    @Transactional(readOnly = true)
+    public PageResponse<AgentAssignedTaskResponse> getAssignedTasks(Users agent, TicketStatus status,
+            int page, int size, String sort, String direction) {
+        var pageable = Paging.request(page, size, sort, direction,
+                Set.of("id", "createdAt", "updatedAt", "ticket.ticketNo", "ticket.updatedAt"));
+        return Paging.response(assignments.findAccessibleAssignments(agent, status, pageable).map(mapper::assignedTaskResponse));
     }
 }

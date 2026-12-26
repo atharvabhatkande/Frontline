@@ -2,6 +2,7 @@ package com.atharva.frontline.entity;
 
 import com.atharva.frontline.enums.Priority;
 import com.atharva.frontline.enums.TicketStatus;
+import com.atharva.frontline.enums.TicketCategory;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -37,11 +38,22 @@ public class Ticket extends Audit{
     @Column(name = "priority")
     private Priority priority;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "category", nullable = false)
+    @Builder.Default
+    private TicketCategory category = TicketCategory.GENERAL;
+
     @Column(name = "ticket_number")
     private String ticketNo;
 
     @Column(name = "resolved_at")
     private LocalDateTime resolvedAt;
+
+    @Column(name = "closed_at")
+    private LocalDateTime closedAt;
+
+    @Column(name = "idempotency_key")
+    private String idempotencyKey;
 
 
     @Column(name = "resolution_comment")
