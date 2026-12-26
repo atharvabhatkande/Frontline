@@ -1,21 +1,35 @@
 spring:
+  servlet:
+    multipart:
+      max-file-size: ${FRONTLINE_ATTACHMENT_MAX_FILE_SIZE:5MB}
+      max-request-size: ${FRONTLINE_ATTACHMENT_MAX_REQUEST_SIZE:6MB}
   application:
     name: frontline
+  ai:
+    openai:
+      api-key: ${API_KEY}
+      base-url: ${FRONTLINE_AI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+      chat:
+        options:
+          model: ${FRONTLINE_AI_MODEL:gemini-2.5-flash}
 
   mail:
-    host: smtp.gmail.com
-    port: 587
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
     username: ${MAIL_USERNAME}
     password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
           auth: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
           starttls:
             enable: true
+            required: true
           ssl:
-            trust: smtp.gmail.com
-            checkserveridentity: false
+            checkserveridentity: true
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
@@ -41,7 +55,7 @@ spring:
         order_inserts: true
         order_updates: true
         multi_tenancy: SCHEMA
-    show-sql: true
+    show-sql: false
     open-in-view: false
 
   flyway:
@@ -61,16 +75,15 @@ server:
 
 
 jwt:
-  accessExpiration: 600000000
+  accessExpiration: 900000
   secret: ${JWT_SECRET}
 
-logging:
-  level:
-    org:
-      springframework:
-        messaging: TRACE
-        web:
-          socket: TRACE
+frontline:
+  attachments:
+    max-ticket-bytes: ${FRONTLINE_ATTACHMENTS_MAX_TICKET_BYTES:20MB}
+    max-account-bytes: ${FRONTLINE_ATTACHMENTS_MAX_ACCOUNT_BYTES:100MB}
+    max-ticket-files: ${FRONTLINE_ATTACHMENTS_MAX_TICKET_FILES:20}
+    max-account-files: ${FRONTLINE_ATTACHMENTS_MAX_ACCOUNT_FILES:200}
 
 
 

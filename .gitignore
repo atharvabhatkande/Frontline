@@ -1,10 +1,57 @@
+# Maven and Java
 HELP.md
 target/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+# Other build output
+build/
+/dist/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Frontend
+node_modules/
+frontend/dist/
+coverage/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+/scripts/local.env.ps1
+/src/main/resources/application-secret*.yaml
+*.key
+*.pem
+*.p12
+*.jks
+
+# Local runtime data: signing key, captured mail, uploads
+/.frontline-local/
+/uploads/
+/attachments/
+
+# Database dumps
+*.dump
+*.backup
+*.sql.gz
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse, STS, NetBeans and VS Code
 .apt_generated
 .classpath
 .factorypath
@@ -12,22 +59,24 @@ target/
 .settings
 .springBeans
 .sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
 /nbproject/private/
 /nbbuild/
-/dist/
 /nbdist/
 /.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
 .vscode/
+
+# Temporary and operating system files
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local AI assistant configuration
+AGENTS.md
+CLAUDE.md
+.claude/
+.codex/
+.cursor/
