@@ -1,0 +1,10 @@
+server:
+  address: 127.0.0.1
+
+frontline:
+  invitation:
+    registration-url: ${FRONTLINE_INVITATION_REGISTRATION_URL:http://localhost:5173/auth/staff/register}
+  local:
+    mail-mode: ${FRONTLINE_LOCAL_MAIL_MODE:files}
+    ai-mode: ${FRONTLINE_LOCAL_AI_MODE:mock}
+    mail-directory: ${FRONTLINE_LOCAL_MAIL_DIRECTORY:.frontline-local/mail}
