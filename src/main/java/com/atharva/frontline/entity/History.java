@@ -2,6 +2,7 @@ package com.atharva.frontline.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.util.UUID;
 
 @Entity
 @Getter
@@ -19,6 +20,9 @@ public class History extends Audit{
 
     @Column(name ="message")
     private String message;
+
+    @Column(name = "client_message_id")
+    private UUID clientMessageId;
 
     @ManyToOne
     @JoinColumn(name = "chat_id")

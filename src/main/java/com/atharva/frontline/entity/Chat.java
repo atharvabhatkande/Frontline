@@ -18,7 +18,7 @@ public class Chat extends Audit{
     @ManyToOne
     @JoinColumn(name = "ticket_id")
     private Ticket ticket;
-    @Column(name = "is_active")
+    @Column(name = "is_active", nullable = false)
     private boolean isActive;
 
 }
