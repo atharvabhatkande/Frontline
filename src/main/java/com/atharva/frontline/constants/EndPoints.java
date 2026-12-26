@@ -24,5 +24,7 @@ public final  class EndPoints {
 
     public static final String USER="/user/**";
 
+    public static final String COPILOT="/copilot/**";
+
 
 }

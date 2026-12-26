@@ -20,6 +20,11 @@ public final class AuthConstants {
     public static final String EMAIL_SENT="Invitation Sent Successfully";
 
 
+    public static final String SYSTEM_PROMPT = """
+
+You are Frontline AI Copilot.You assist customer support agents.You must use available tools whenever customer data,ticket information or updates are required.
+
+""";
 
 
 
