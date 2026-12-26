@@ -1,0 +1,34 @@
+# Frontline manual testing checklist
+
+Set up the local profile with [QUICK_START.md](QUICK_START.md). Use the demo accounts and separate browser profiles described in [USER_MANUAL.md](USER_MANUAL.md). Check a box after repeating it in your environment. **Automated** identifies coverage in the Java suite, Vitest, or the headless browser runs. **Manual** requires a person or live provider credentials.
+
+| Check | Coverage | Prerequisite and steps | Expected result |
+| --- | --- | --- | --- |
+| [ ] Customer sign-in | Automated | Demo data enabled. Select **Customer** and sign in as Maya. | The customer workspace opens. Staff navigation is absent. |
+| [ ] Staff sign-in and role redirects | Automated | Use **Staff** to sign in separately as Ava, the manager, and the super admin. | Each lands at the appropriate workspace with its permitted navigation. |
+| [ ] Incorrect account type | Automated | Attempt Maya's credentials on the **Staff** tab. | Sign-in fails without opening a staff session. |
+| [ ] Session refresh, expiry and logout | Automated | With an active session, trigger concurrent requests that need refresh. Sign out, then attempt to open a protected page. | The app serializes rotation. Logout clears the session. An invalid refresh triggers sign-in. |
+| [ ] Create and redeem local invitation | Automated | Admin invites a new manager. Read the local mail file, redeem on the **Staff** tab, then sign in. | A manager account is created and access opens in the Manager workspace. The code stops working. |
+| [ ] Pending invitation revocation | Automated | Send a separate invitation and select **Revoke**. Attempt redemption with that code. | The invitation leaves the pending list and redemption is rejected. |
+| [ ] Invitation permission boundaries | Automated | As agent, open **Invitations**. Try sending a manager-role invitation through the API. | The UI only offers Customer. The server rejects the forbidden role. |
+| [ ] Staff account directory | Automated | Admin opens **Staff accounts**. Try the staff-directory endpoint as a manager. | Admin sees staff role and enabled status. Manager receives a permission error. |
+| [ ] Customer creates a ticket | Automated | As Maya, choose **New ticket**. Submit an empty form, then complete a valid request. | Validation is visible. A single new ticket opens with its ticket number and **Open** status. |
+| [ ] List, filter and sort tickets | Automated | Create or seed multiple tickets. Use **My tickets**, status and sort. Open **Ticket queue** as a manager and search by subject. | Results match filters and backend pagination. Page-local search is clearly labeled for customers and agents. |
+| [ ] Manager assignment and priority | Automated | Open the new unassigned ticket from the manager queue. Assign Ava, confirm, and save High priority. | Ava sees the assignment and the customer sees the change. Queue counts refresh. |
+| [ ] Reassignment and loss of access | Automated | Keep Ava's ticket open. As manager, reassign to Noah. | Ava loses ticket access and Noah gets the assignment. The status remains in the appropriate state. |
+| [ ] Valid and stale status changes | Automated | Start work on an assigned ticket. Open a closure prompt after resolution and change the status in another authorized session before confirming. | Valid transitions succeed. A stale request shows a conflict and refreshes the ticket. |
+| [ ] Real-time messages | Automated | Open the ticket as its owner and currently assigned agent. Send messages from each side. | New replies appear on the other side without a manual refresh. |
+| [ ] Reconnection and retry replay | Automated | Interrupt a conversation socket, send while that side is disconnected, reconnect. Retry a message with the same client message ID. | Missed messages are retrieved, and repeated events or retries do not duplicate a message. |
+| [ ] Private attachment upload/download | Automated | Upload a small UTF-8 log as the owner, then download it as the current agent. Restart the backend and download again. | The file is visible only to authorized participants and downloaded bytes remain identical. |
+| [ ] Bad attachment and quota handling | Automated | Try an unsupported file, an oversized file, and a filename with invalid separators. | The frontend or backend reports the applicable validation error. |
+| [ ] Mock Copilot suggestions | Automated | Local mock mode enabled. Ask Copilot for a draft on an assigned ticket, edit it, and choose **Use in reply**. Then explicitly send. | The local demonstration is labeled. No message is sent until the agent clicks **Send message**. |
+| [ ] Live Copilot | Manual | Configure a supported provider key, URL and model. Ask for a reply on one assigned ticket and attempt another agent's ticket. | The configured provider returns a suggestion for the permitted ticket, and access outside the assignment is rejected. |
+| [ ] Resolution and customer closure | Automated | Resolve with a summary as the current agent. As the owner read the summary, close the ticket, and confirm. | The summary is visible, status changes to **Closed**, and conversation history stays readable. |
+| [ ] Feedback and manager visibility | Automated | As owner of a finished ticket submit a rating and comment. Open the same ticket as manager. | Both can see the saved rating. A duplicate is rejected. |
+| [ ] Reopen and continue | Automated | As owner, reopen the closed ticket. Send a new message. | The ticket becomes **Reopened**. Prior messages, files, and feedback remain. |
+| [ ] Unauthorized ticket and attachment access | Automated | Sign in as Jordan and try Maya's ticket and an attachment URL. Attempt to use agent access after reassignment. | The backend hides out-of-scope resources. The UI shows the ticket unavailable state. |
+| [ ] Error and loading states | Automated | Exercise invalid form submission, expired auth, forbidden route, and an empty scope. | Bounds and errors are visible, protected actions stop, and empty states are clear. |
+| [ ] Responsive layouts | Automated | Open representative pages at desktop, tablet, and mobile widths. Open and close mobile navigation and switch theme. | No page overflow in the checked layouts. Theme and navigation work. |
+| [ ] Keyboard and assistive technology | Manual | Tab through a ticket, invitation form, profile menu, and confirmation dialog. Repeat using your screen reader. | Focus is visible and modal controls have readable labels and a usable return path. |
+| [ ] Live SMTP | Manual | Configure a real SMTP account, restart, send an invitation to a test inbox. | The inbox receives a single-use code. Redeeming it succeeds within its validity period. |
+| [ ] V6 rollout review | Manual | Inspect unassigned tickets after upgrading an older database with conflicting agent assignments. | Conflicting historical assignments are reviewed and valid ownership is reassigned by a manager. |
