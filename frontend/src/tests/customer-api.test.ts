@@ -17,7 +17,7 @@ it('uses the authorized customer contract for list, idempotent create, status an
   const accessToken = 'header.' + btoa(JSON.stringify({ exp })) + '.fixture'
   vi.spyOn(authApi, 'login').mockResolvedValue({ accessToken, refreshToken: 'fixture', role: 'CUSTOMER' })
   vi.spyOn(authApi, 'logout').mockResolvedValue({ message: 'Signed out' })
-  await sessionStore.login('customer', { username: 'fixture@example.invalid', password: 'fixture' })
+  await sessionStore.login('customer', { username: 'prajwalgawade@frontline.com', password: 'fixture' })
 
   const requests: { path: string | undefined; params: unknown; body: unknown; key: unknown }[] = []
   apiClient.defaults.adapter = async (config) => {

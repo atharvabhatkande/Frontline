@@ -99,7 +99,7 @@ export function LoginForm({ kind }: { kind: AccountKind }) {
     <Notice message={errors.root?.message ?? reason} />
     <Field {...register('username', { setValueAs: (value: string) => value.trim() })}
       id="username" label="Email address" type="email" autoComplete="username"
-      placeholder="you@example.com" error={errors.username?.message} />
+      placeholder="you@frontline.com" error={errors.username?.message} />
     <PasswordField {...register('password')} autoComplete="current-password" error={errors.password?.message} />
     <Submit busy={isSubmitting}>Sign in</Submit>
   </form>
@@ -144,7 +144,7 @@ export function RegistrationForm({ kind }: { kind: AccountKind }) {
       <Field {...register('lastName')} id="lastName" label="Last name" autoComplete="family-name" error={errors.lastName?.message} />
     </div>}
     <Field {...register('username', { setValueAs: (value: string) => value.trim() })} id="username"
-      label="Email address" type="email" placeholder="you@example.com" autoComplete="username" error={errors.username?.message} />
+      label="Email address" type="email" placeholder="you@frontline.com" autoComplete="username" error={errors.username?.message} />
     {customer && <Field {...register('phoneNumber')} id="phoneNumber" label="Phone number" type="tel"
       autoComplete="tel-national" maxLength={10} error={errors.phoneNumber?.message} />}
     <Field {...register('code')} id="code" label="Invitation code" autoComplete="off" error={errors.code?.message} />

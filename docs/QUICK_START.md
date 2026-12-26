@@ -54,7 +54,7 @@ if (!(Test-Path -LiteralPath .frontline-local\jwt.key)) {
 | `DB_USERNAME` | `frontline_local` |
 | `DB_PASSWORD` | The password you chose for `frontline_local` |
 | `JWT_SECRET` | The contents of `.frontline-local/jwt.key` |
-| `MAIL_USERNAME` | `frontline@frontline.demo.invalid` |
+| `MAIL_USERNAME` | `frontline@frontline.com` |
 | `MAIL_PASSWORD` | `unused-by-file-mailbox` |
 | `API_KEY` | `unused-by-local-copilot` |
 | `FRONTLINE_DEMO_ENABLED` | `true` to create demo accounts and tickets on your local database |
@@ -96,17 +96,17 @@ All six demo accounts use the configured `FRONTLINE_DEMO_PASSWORD`. With the exa
 
 | Sign-in tab | Role | Email |
 | --- | --- | --- |
-| Staff | Super admin | `admin@frontline.demo.invalid` |
-| Staff | Manager | `manager@frontline.demo.invalid` |
-| Staff | Agent | `ava@frontline.demo.invalid`, `noah@frontline.demo.invalid` |
-| Customer | Customer | `maya@frontline.demo.invalid`, `jordan@frontline.demo.invalid` |
+| Staff | Super admin | `atharvabhatkande@frontline.com` |
+| Staff | Manager | `deeppatil@frontline.com` |
+| Staff | Agent | `abidkasu@frontline.com`, `atharvaghongade@frontline.com` |
+| Customer | Customer | `siddhijaiswal@frontline.com`, `prajwalgawade@frontline.com` |
 
 ### Try one complete ticket
 
-1. As Maya, choose **New ticket**, enter a subject and description, then select **Create ticket**.
-2. In a separate browser profile, sign in as the manager. Open **Ticket queue**, select the new ticket, choose Ava under **Assign agent**, and confirm.
-3. As Ava, open **My assignments**, select the ticket, and select **Start work**. Send a reply. Ask Copilot for a suggestion and use **Use in reply** only if you want to copy it into the composer. **Send message** is a separate action.
-4. As Ava, select **Resolve ticket**, enter a resolution summary, and confirm. As Maya, read the resolution, close the ticket, and submit feedback. The manager can read it in the ticket details.
+1. As Siddhi, choose **New ticket**, enter a subject and description, then select **Create ticket**.
+2. In a separate browser profile, sign in as the manager. Open **Ticket queue**, select the new ticket, choose Abid under **Assign agent**, and confirm.
+3. As Abid, open **My assignments**, select the ticket, and select **Start work**. Send a reply. Ask Copilot for a suggestion and use **Use in reply** only if you want to copy it into the composer. **Send message** is a separate action.
+4. As Abid, select **Resolve ticket**, enter a resolution summary, and confirm. As Siddhi, read the resolution, close the ticket, and submit feedback. The manager can read it in the ticket details.
 
 The local profile writes email to `.frontline-local/mail/` and returns labeled mock Copilot suggestions. See [the user manual](USER_MANUAL.md) for invitation redemption, actual provider settings, screenshots, and troubleshooting.
 

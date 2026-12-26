@@ -350,7 +350,16 @@ Open <http://localhost:5173>. Vite forwards API and WebSocket traffic to the bac
 
 ### 5. Sign in
 
-Both templates enable demo data, which creates six local accounts and four sample tickets. [Local demo sign-in](docs/QUICK_START.md#local-demo-sign-in) lists the accounts. Use demo data only with a private local database.
+Both templates enable demo data, which creates six local accounts and four sample tickets:
+
+| Sign-in tab | Role | Email |
+| --- | --- | --- |
+| Staff | Super admin | `atharvabhatkande@frontline.com` |
+| Staff | Manager | `deeppatil@frontline.com` |
+| Staff | Agent | `abidkasu@frontline.com`, `atharvaghongade@frontline.com` |
+| Customer | Customer | `siddhijaiswal@frontline.com`, `prajwalgawade@frontline.com` |
+
+The password is the value of `FRONTLINE_DEMO_PASSWORD` in your copy of the template. These are sample addresses, so keep the file mailbox enabled while demo data is in use. Use demo data only with a private local database.
 
 ## Tests
 
@@ -377,15 +386,21 @@ All accounts and tickets shown are demo data.
 | --- | --- |
 | ![Sign-in page](docs/screenshots/01-login.png) | ![Customer dashboard](docs/screenshots/02-customer-dashboard.png) |
 
-| Ticket conversation | Agent workspace |
+| New ticket | Ticket conversation |
 | --- | --- |
-| ![Customer ticket details](docs/screenshots/04-customer-ticket-details.png) | ![Agent ticket view](docs/screenshots/05-agent-workspace.png) |
+| ![New ticket form](docs/screenshots/03-ticket-creation.png) | ![Customer view of a resolved ticket](docs/screenshots/04-customer-ticket-details.png) |
 
-| AI Copilot (local demonstration mode) | Invitations |
+| Agent workspace | AI Copilot (local demonstration mode) |
 | --- | --- |
-| ![Copilot draft panel](docs/screenshots/06-copilot.png) | ![Invitation management](docs/screenshots/10-invitations.png) |
+| ![Agent view of an assigned ticket](docs/screenshots/05-agent-workspace.png) | ![Copilot draft panel](docs/screenshots/06-copilot.png) |
 
-More screens are in [`docs/screenshots`](docs/screenshots).
+| Manager dashboard | Ticket queue |
+| --- | --- |
+| ![Manager dashboard](docs/screenshots/07-manager-dashboard.png) | ![Manager ticket queue](docs/screenshots/08-manager-queue.png) |
+
+| Super admin dashboard | Invitations |
+| --- | --- |
+| ![Super admin dashboard](docs/screenshots/09-super-admin.png) | ![Invitation management](docs/screenshots/10-invitations.png) |
 
 ## Future enhancements
 

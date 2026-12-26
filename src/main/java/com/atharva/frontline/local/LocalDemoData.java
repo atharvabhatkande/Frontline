@@ -50,35 +50,35 @@ public class LocalDemoData implements ApplicationRunner {
             throw new IllegalStateException("Demo setup requires an explicit password of at least 12 characters and local frontline_dev or frontline_test");
         }
         String encoded = passwords.encode(password);
-        staff("admin", RoleType.SUPER_ADMIN, encoded);
-        Users manager = staff("manager", RoleType.MANAGER, encoded);
-        Users ava = staff("ava", RoleType.AGENT, encoded);
-        Users noah = staff("noah", RoleType.AGENT, encoded);
-        Customer maya = customer("maya", "Maya", "Chen", encoded);
-        Customer jordan = customer("jordan", "Jordan", "Lee", encoded);
+        staff("atharvabhatkande", RoleType.SUPER_ADMIN, encoded);
+        Users manager = staff("deeppatil", RoleType.MANAGER, encoded);
+        Users abid = staff("abidkasu", RoleType.AGENT, encoded);
+        Users ghongade = staff("atharvaghongade", RoleType.AGENT, encoded);
+        Customer siddhi = customer("siddhijaiswal", "Siddhi", "Jaiswal", encoded);
+        Customer prajwal = customer("prajwalgawade", "Prajwal", "Gawade", encoded);
 
-        seed("DEMO-OPEN", maya, manager, null, "Update the billing email",
+        seed("DEMO-OPEN", siddhi, manager, null, "Update the billing email",
                 "Our finance inbox changed. Please update the email address on future invoices.", TicketCategory.BILLING,
                 Priority.LOW, TicketStatus.OPEN);
-        seed("DEMO-ACTIVE", jordan, manager, ava, "Account verification emails are delayed",
+        seed("DEMO-ACTIVE", prajwal, manager, abid, "Account verification emails are delayed",
                 "The verification email arrives after the link expires. It happened twice this morning.", TicketCategory.ACCOUNT,
                 Priority.HIGH, TicketStatus.IN_PROGRESS);
-        seed("DEMO-RESOLVED", maya, manager, noah, "Export failed for March activity",
+        seed("DEMO-RESOLVED", siddhi, manager, ghongade, "Export failed for March activity",
                 "The report download displayed an error after I selected the March date range.", TicketCategory.TECHNICAL,
                 Priority.MEDIUM, TicketStatus.RESOLVED);
-        seed("DEMO-CLOSED", jordan, manager, noah, "Restore a missing invoice",
+        seed("DEMO-CLOSED", prajwal, manager, ghongade, "Restore a missing invoice",
                 "The invoice from the previous billing period is missing from the billing history.", TicketCategory.BILLING,
                 Priority.LOW, TicketStatus.CLOSED);
     }
 
     private Users staff(String name, RoleType role, String encoded) {
-        String username = name + "@frontline.demo.invalid";
+        String username = name + "@frontline.com";
         return users.findByUsername(username).orElseGet(() ->
                 users.save(Users.builder().username(username).role(role).isEnabled(true).password(encoded).build()));
     }
 
     private Customer customer(String name, String firstName, String lastName, String encoded) {
-        String username = name + "@frontline.demo.invalid";
+        String username = name + "@frontline.com";
         return customers.findByUsername(username).orElseGet(() -> customers.save(Customer.builder().username(username)
                 .firstName(firstName).lastName(lastName).role(RoleType.CUSTOMER).isEnabled(true).password(encoded).build()));
     }

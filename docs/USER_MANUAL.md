@@ -39,10 +39,10 @@ Open <http://localhost:5173> and choose **Customer** or **Staff**. Agents, manag
 
 | Example email | Tab and role |
 | --- | --- |
-| `maya@frontline.demo.invalid`, `jordan@frontline.demo.invalid` | Customer |
-| `ava@frontline.demo.invalid`, `noah@frontline.demo.invalid` | Staff, agent |
-| `manager@frontline.demo.invalid` | Staff, manager |
-| `admin@frontline.demo.invalid` | Staff, super admin |
+| `siddhijaiswal@frontline.com`, `prajwalgawade@frontline.com` | Customer |
+| `abidkasu@frontline.com`, `atharvaghongade@frontline.com` | Staff, agent |
+| `deeppatil@frontline.com` | Staff, manager |
+| `atharvabhatkande@frontline.com` | Staff, super admin |
 
 The example demo password is `Frontline-Local-Demo-2026!`. If you changed the initial password in local settings before seeding, use that value. Account seeding does not reset existing passwords.
 
@@ -97,20 +97,20 @@ Use separate browser profiles or regular and InPrivate windows to keep each role
 
 | Step | Account and page | Action and expected result |
 | --- | --- | --- |
-| 1 | Admin → **Invitations** | Enter `trainee@frontline.demo.invalid`, select **Manager**, then **Send invitation**. The recipient appears in **Pending invitations**. |
+| 1 | Admin → **Invitations** | Enter `swapnilpatil@frontline.com`, select **Manager**, then **Send invitation**. The recipient appears in **Pending invitations**. |
 | 2 | New staff profile → **Redeem your invitation** | Select **Staff**. Read the local inbox message, enter the invitee email, code, and a chosen password, and select **Redeem invitation**. Sign in with that account and expect the Manager workspace. |
-| 3 | Maya → **New ticket** | Enter “Verification link expired”, choose **Account**, and describe when the verification link arrived. Select **Create ticket**. Copy the ticket number from the detail page. |
-| 4 | Manager → **Ticket queue** | Select **Unassigned**, search by subject or number, and open the matching ticket. It shows Maya as the requester and **Open**. |
-| 5 | Manager → ticket → **Manage ticket** | Choose Ava, select **Assign ticket**, and confirm. The ticket becomes **Assigned** and appears in Ava's queue. |
-| 6 | Ava → **My assignments** | Open the new ticket, select **Start work**, then confirm. Maya sees **In progress**. |
-| 7 | Maya and Ava → ticket → **Conversation** | Maya sends “The link expires before I can open it.” Ava replies “I’ll check the email delivery.” Both replies appear in the other profile. |
-| 8 | Maya → **Attachments** | Choose a small UTF-8 `verification.log` and select **Upload attachment**. Ava sees its metadata. |
-| 9 | Ava → **Attachments** | Select the file's download icon. Open the saved file and confirm the bytes match the original. |
-| 10 | Ava → **AI Copilot** | Ask for a reply requesting a retry. Edit the suggestion, select **Use in reply**, and confirm Maya receives nothing until Ava selects **Send message**. |
-| 11 | Ava → ticket | Select **Resolve ticket**. Enter “A new verification link was issued.” Select **Confirm resolution**. Maya sees the written resolution. |
-| 12 | Maya → ticket | Select **Close ticket** and confirm. Under **Feedback**, choose 5, enter “Helpful support”, and submit. |
+| 3 | Siddhi → **New ticket** | Enter “Verification link expired”, choose **Account**, and describe when the verification link arrived. Select **Create ticket**. Copy the ticket number from the detail page. |
+| 4 | Manager → **Ticket queue** | Select **Unassigned**, search by subject or number, and open the matching ticket. It shows Siddhi as the requester and **Open**. |
+| 5 | Manager → ticket → **Manage ticket** | Choose Abid, select **Assign ticket**, and confirm. The ticket becomes **Assigned** and appears in Abid's queue. |
+| 6 | Abid → **My assignments** | Open the new ticket, select **Start work**, then confirm. Siddhi sees **In progress**. |
+| 7 | Siddhi and Abid → ticket → **Conversation** | Siddhi sends “The link expires before I can open it.” Abid replies “I’ll check the email delivery.” Both replies appear in the other profile. |
+| 8 | Siddhi → **Attachments** | Choose a small UTF-8 `verification.log` and select **Upload attachment**. Abid sees its metadata. |
+| 9 | Abid → **Attachments** | Select the file's download icon. Open the saved file and confirm the bytes match the original. |
+| 10 | Abid → **AI Copilot** | Ask for a reply requesting a retry. Edit the suggestion, select **Use in reply**, and confirm Siddhi receives nothing until Abid selects **Send message**. |
+| 11 | Abid → ticket | Select **Resolve ticket**. Enter “A new verification link was issued.” Select **Confirm resolution**. Siddhi sees the written resolution. |
+| 12 | Siddhi → ticket | Select **Close ticket** and confirm. Under **Feedback**, choose 5, enter “Helpful support”, and submit. |
 | 13 | Manager → same ticket | Read “Helpful support” and the rating under **Feedback**. |
-| 14 | Maya → same ticket | Select **Reopen ticket** and confirm. The conversation becomes writable again and the previous feedback stays visible. |
+| 14 | Siddhi → same ticket | Select **Reopen ticket** and confirm. The conversation becomes writable again and the previous feedback stays visible. |
 
 ## I. Screenshots
 

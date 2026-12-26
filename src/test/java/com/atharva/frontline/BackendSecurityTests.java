@@ -911,7 +911,7 @@ class BackendSecurityTests {
     }
 
     private String email() {
-        return UUID.randomUUID() + "@example.invalid";
+        return UUID.randomUUID() + "@frontline.com";
     }
 
     private String customerToken(Customer customer) {

@@ -20,7 +20,7 @@ async function signIn() {
     accessToken: originalAccess, refreshToken: 'old', role: 'CUSTOMER',
   })
   vi.spyOn(authApi, 'logout').mockResolvedValue({ message: 'Signed out' })
-  await sessionStore.login('customer', { username: 'test@example.invalid', password: 'fixture' })
+  await sessionStore.login('customer', { username: 'siddhijaiswal@frontline.com', password: 'fixture' })
 }
 
 const adapter = apiClient.defaults.adapter

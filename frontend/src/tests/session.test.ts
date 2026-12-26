@@ -17,7 +17,7 @@ function fixture() {
   return { transport, store: createSessionStore(transport) }
 }
 
-const credentials = { username: 'account@example.invalid', password: 'test-fixture-password' }
+const credentials = { username: 'siddhijaiswal@frontline.com', password: 'test-fixture-password' }
 
 describe('session lifecycle', () => {
   it('shares a rotation between concurrent requests and stores the replacement', async () => {

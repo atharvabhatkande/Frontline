@@ -6,12 +6,12 @@ REST base path is `/frontline/v1`. Swagger UI is at `/frontline/v1/swagger-ui/in
 
 | Endpoint | Request | Success |
 | --- | --- | --- |
-| `POST /auth/customer/login`, `POST /auth/user/login` | `{"username":"example@example.invalid","password":"<password>"}` | `200` with `data.accessToken`, `data.refreshToken`, and `data.role` |
+| `POST /auth/customer/login`, `POST /auth/user/login` | `{"username":"siddhijaiswal@frontline.com","password":"<password>"}` | `200` with `data.accessToken`, `data.refreshToken`, and `data.role` |
 | `POST /auth/customer/register` | `username`, `password`, invitation `code`, `firstName`, `lastName`, `phoneNumber` | `201` |
 | `POST /auth/user/register` | `username`, `password`, invitation `code` | `201` |
 | `POST /auth/{customer,user}/refresh` | `{"refreshToken":"<current token>"}` | `200` with replacement access and refresh tokens and the current `role`. Replace both tokens and serialize refresh calls. |
 | `POST /auth/{customer,user}/logout` | `{"refreshToken":"<current token>"}` | `200`. Clear both tokens locally. The previous access token expires on its normal schedule. |
-| `POST /invite` | `{"email":"example@example.invalid","role":"CUSTOMER"}` | `201`. Requires staff bearer authentication. Agents invite customers, managers can also invite agents, and super admins can also invite managers. |
+| `POST /invite` | `{"email":"siddhijaiswal@frontline.com","role":"CUSTOMER"}` | `201`. Requires staff bearer authentication. Agents invite customers, managers can also invite agents, and super admins can also invite managers. |
 | `GET /invite?page=0&size=10` | Returns pending, unexpired invitations. Agents and managers see their own invitations. Super admins see all outstanding invitations. Items contain `id`, `email`, `role`, `createdAt`, and `expiresAt`. Codes are omitted. |
 | `DELETE /invite/{id}` | Revokes a pending invitation. The issuer or a super admin can revoke it. Returns `200` with a message or `404` for missing, expired, redeemed, or out-of-scope invitations. |
 
@@ -107,7 +107,7 @@ Generate a UUID for each outgoing message and reuse it on retries from the same 
       "id": 42,
       "ticketNumber": "0A503000-B094-4C80-A066-C0714FC74CF7",
       "message": "I attached the log",
-      "sender": {"accountType":"CUSTOMER","accountId":7,"displayName":"Asha","role":"CUSTOMER"},
+      "sender": {"accountType":"CUSTOMER","accountId":7,"displayName":"Siddhi Jaiswal","role":"CUSTOMER"},
       "createdAt":"2026-12-16T10:02:00",
       "clientMessageId":"3cacbded-b1dc-497b-849b-a5917d289922"
     }],

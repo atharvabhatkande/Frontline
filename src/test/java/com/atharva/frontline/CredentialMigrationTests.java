@@ -24,11 +24,11 @@ class CredentialMigrationTests {
         try {
             Flyway.configure().dataSource(dataSource).schemas(schema).target("4").load().migrate();
             jdbc.update("insert into " + schema + ".customer (username, password) values (?, ?)",
-                    "preserved@example.invalid", "test-fixture");
+                    "siddhijaiswal@frontline.com", "test-fixture");
             jdbc.update("insert into " + schema + ".refresh_token (username, refresh_token) values (?, ?)",
-                    "preserved@example.invalid", "legacy-refresh");
+                    "siddhijaiswal@frontline.com", "legacy-refresh");
             jdbc.update("insert into " + schema + ".invitation (username, code, role) values (?, ?, ?)",
-                    "invite@example.invalid", "legacy", "SUPER_ADMIN");
+                    "swapnilpatil@frontline.com", "legacy", "SUPER_ADMIN");
 
             assertThat(upgrade.migrate().migrationsExecuted).isEqualTo(1);
             assertThat(jdbc.queryForObject("select count(*) from " + schema + ".invitation", Integer.class)).isZero();
